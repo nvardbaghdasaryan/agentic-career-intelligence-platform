@@ -1,0 +1,5 @@
+#!/bin/sh
+# Blocks commits that contain secrets or personal data. Enable once: git config core.hooksPath scripts/hooks
+ROOT="$(git rev-parse --show-toplevel)"
+PY="$ROOT/.venv/bin/python"; [ -x "$PY" ] || PY=python3
+exec "$PY" "$ROOT/scripts/check_repo.py"

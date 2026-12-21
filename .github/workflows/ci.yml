@@ -1,0 +1,36 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false            # one failing job must not cancel the others
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.10", "3.13"]  # 3.9 is no longer on hosted runners; it is tested locally (macOS system Python)
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Compile
+        run: python -m py_compile scripts/*.py dashboard/server.py tests/*.py
+      - name: Secret and personal-data scan
+        run: python scripts/check_repo.py
+      - name: Setup wizard (fresh user)
+        run: |
+          export ACIP_DATA_DIR="$RUNNER_TEMP/acip"
+          python scripts/setup.py --yes --name Alex --timezone Europe/Lisbon --home-country Portugal --home-city Lisbon --no-service --no-venv
+          python -c "import sys; sys.path.insert(0,'scripts'); import userprofile; assert userprofile.load()['name']=='Alex'"
+      - name: Reliability tests (fresh database)
+        env:
+          ACIP_TEST_FRESH: "1"
+        run: python tests/test_reliability.py
+      - name: Word export (built-in engine)
+        run: |
+          export ACIP_DATA_DIR="$RUNNER_TEMP/acip" ACIP_DOCX_ENGINE=builtin
+          mkdir -p "$ACIP_DATA_DIR/output/demo" && printf '# Alex\n\n## Experience\n- Led **12** teams\n' > "$ACIP_DATA_DIR/output/demo/cv-v1.md"
+          python scripts/md_to_docx.py "$ACIP_DATA_DIR/output/demo/cv-v1.md"
+          python -c "import sys; sys.path.insert(0,'scripts'); import md_to_docx as m; assert not m.has_raw_markdown(sys.argv[1])" "$ACIP_DATA_DIR/output/demo/cv-v1.docx"

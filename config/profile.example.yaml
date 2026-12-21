@@ -1,0 +1,47 @@
+# Copy to $ACIP_DATA_DIR/config/profile.yaml (scripts/setup.py does it for you). Agents read it on every run.
+
+user:
+  name: Alex                     # used in the dashboard greeting
+  timezone: Europe/Lisbon        # IANA timezone: schedules and reports use it
+  home_country: Portugal         # location tier 3 = roles based here (remote / hybrid)
+  home_city: Lisbon
+
+target_roles:
+  - Technical Program Manager
+  - Program Manager
+  - Project Manager
+
+# Lower number = higher priority
+location_priority:
+  - { rank: 1, type: remote, note: "Fully remote, workable from the home country" }
+  - { rank: 2, type: relocation, note: "Countries you would move to; employer must sponsor a work visa" }
+  - { rank: 3, type: home, note: "Roles in the home country, remote or hybrid only" }
+
+# Fully-onsite roles in the home country: show for information only, never create approve_apply tasks for them
+home_onsite: info_only
+needs_visa_sponsorship: true   # for every role outside the home country that is not remote
+
+thresholds:
+  apply: 75          # score >= apply -> verdict Apply
+  investigate: 60    # score >= investigate -> Investigate, else Skip
+  low_priority_min: 85  # roles outside the 3 priorities need this score
+
+seniority: [Mid, Senior, Lead]
+exclude_keywords: [intern, junior, "sales representative"]
+
+scout:
+  max_age_days: 21
+  linkedin_max_pages_per_run: 3   # keep LinkedIn browsing low volume
+
+reports:
+  daily: "08:30"
+  weekly: "Mon 09:00"
+
+# Autopilot: scheduled search -> score -> auto-tailor -> Telegram (never applies)
+autopilot:
+  enabled: true
+  schedule: ["09:00", "18:00"]   # user.timezone, 24h
+  tailor_threshold: 60           # initial fit >= this -> auto-tailor + Telegram alert
+  notify: per_job                # per_job | digest
+  max_new_per_run: 15            # cost guard
+  sources: all_active            # all_active, or a list of source names

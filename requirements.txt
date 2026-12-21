@@ -1,0 +1,2 @@
+# ACIP uses only the Python standard library (3.9+).
+# No third-party packages are installed in .venv. Add pinned dependencies here if that changes.

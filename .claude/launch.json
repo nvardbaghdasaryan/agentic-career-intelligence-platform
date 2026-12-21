@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dashboard-demo",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["dashboard/server.py", "--demo", "--port", "8766"],
+      "port": 8766
+    },
+    {
+      "name": "dashboard",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["dashboard/server.py"],
+      "port": 8765
+    }
+  ]
+}

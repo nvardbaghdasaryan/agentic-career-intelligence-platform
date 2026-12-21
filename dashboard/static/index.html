@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ACIP · Career Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/app.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23782F40'/%3E%3Cpath d='M16 7l7 9-7 9-7-9z' fill='%23FBF3E4'/%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><svg viewBox="0 0 24 24"><path d="M12 3l7 9-7 9-7-9z"/></svg></div>
+        <div>
+          <div class="brand-name">ACIP</div>
+          <div class="brand-sub">Career Intelligence</div>
+        </div>
+      </div>
+      <nav id="nav"></nav>
+      <div class="sidebar-foot">
+        <div class="runner" id="runner" onclick="location.hash='queue'" style="cursor:pointer" title="Open queue"><span class="pulse"></span><span id="runner-text">Agents idle</span></div>
+        <button class="kbd-hint" onclick="Palette.open()"><span>Quick actions</span><kbd>⌘K</kbd></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="crumb" id="crumb">Overview</div>
+          <h1 id="title">Overview</h1>
+        </div>
+        <div class="top-actions">
+          <span class="chip chip-demo" id="demo-badge" hidden>Demo data</span>
+          <button class="btn ghost" onclick="act('check_inbox')"><i data-i="mail"></i>Check inbox</button>
+          <button class="btn primary" onclick="act('run_scout')"><i data-i="radar"></i>Run scout</button>
+        </div>
+      </header>
+      <section id="view" class="view"></section>
+    </main>
+  </div>
+
+  <div class="drawer-scrim" id="scrim" onclick="Drawer.close()"></div>
+  <aside class="drawer" id="drawer"></aside>
+  <div class="palette-scrim" id="palette-scrim" onclick="Palette.close()"></div>
+  <div class="palette" id="palette">
+    <input id="palette-input" placeholder="Type a command or search a company…" autocomplete="off">
+    <div id="palette-list"></div>
+  </div>
+  <div class="toasts" id="toasts"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

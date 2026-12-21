@@ -1,0 +1,26 @@
+# --- Private data (lives in $JFA_DATA_DIR; local symlinks in this repo) ---
+.env
+data
+data/
+output
+output/
+config/profile.yaml
+runtime/runtime-settings*.json
+*.db
+*.db-*
+*.sqlite*
+gmail_*.json
+data/*bank*.md
+data/master_cv.md
+logs/
+*.log
+# --- Environment ---
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.claude/settings.local.json
+# --- Local-only ---
+CLAUDE.local.md
+config/pii-words.txt
+*.local.*
